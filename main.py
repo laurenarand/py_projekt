@@ -128,8 +128,8 @@ def leia_retseptid():  #leiame eelarvega sobivad retseptid ning kuvame puuduvad 
     try:
         eelarve = float(eelarve_sisend.get().replace(",", "."))  #kasutaja sisestab oma eelarve ja get() võtab sisestatud väärtuse
 
-        if eelarve <= 0:
-            messagebox.showerror("Viga", "Vale väärtus on sisestatud")
+        if eelarve < 0:
+            messagebox.showerror("Viga", "Eelarve ei saa olla negatiivne")
             return
     except ValueError:
         messagebox.showerror("Viga", "Vale väärtus on sisestatud")
