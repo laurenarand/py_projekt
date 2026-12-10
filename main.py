@@ -10,255 +10,480 @@ Ava fail main.py Thonnys ja vajuta Run.
 Terminalis käivitamiseks kirjuta: python main.py
 
 Allikad:
-Koostisosade hinnad on võetud Coopist.
-Hinnad on ligikaudsed ja võivad muutuda olenevalt poest.
+Koostisosade hinnad kogutakse Rimi e-poest.
+Hinnad võivad muutuda ja sõltuvad toodete saadavusest.
 """
 
 import tkinter as tk
 from tkinter import messagebox
+import json
+import math
 
 
-hinnad = { #hinnad Coop poest
-    "muna": 1.90,
-    "juust": 1.80,
-    "kurk": 1.38,
-    "tomat": 2.00,
-    "lehtsalat": 1.80,
-    "piim": 0.60,
-    "toidukoor": 1.50,
-    "makaronid": 0.90,
-    "riis": 1.50,
-    "kartul": 0.79,
-    "tatar": 1.20,
-    "hakkliha": 2.00,
-    "kana": 3.50,
-    "kodujuust": 1.40,
-    "leib": 0.60,
-    "sai": 0.70,
-    "või": 1.35,
-    "merevaik": 2.00,
-    "sibul": 0.50
-}
+# Loeme scraperi kogutud hinnad ja toodete andmed JSON-failist.
+with open("hinnad.json", "r", encoding="utf-8") as fail:
+    andmed = json.load(fail)
+
+# Salvestame hinnad ja toodete info eraldi sõnastikesse.
+hinnad = andmed["hinnad"]
+tooted = andmed["tooted"]
+
 
 retseptid = {
     "Juustuomlett": {
-        "koostisosad": ["muna", "juust", "piim"],
+        "koostisosad": {
+            "muna": (2, "tk"),
+            "juust": (40, "g"),
+            "piim": (30, "ml")
+        },
         "aeg": 10
     },
     "Makaronid juustuga": {
-        "koostisosad": ["makaronid", "juust", "piim"],
+        "koostisosad": {
+            "makaronid": (100, "g"),
+            "juust": (40, "g"),
+            "piim": (30, "ml")
+        },
         "aeg": 15
     },
     "Tomati-munapuder": {
-        "koostisosad": ["muna", "tomat", "sibul"],
+        "koostisosad": {
+            "muna": (2, "tk"),
+            "tomat": (100, "g"),
+            "sibul": (30, "g")
+        },
         "aeg": 10
     },
     "Praekartulid": {
-        "koostisosad": ["kartul", "sibul"],
+        "koostisosad": {
+            "kartul": (250, "g"),
+            "sibul": (30, "g")
+        },
         "aeg": 25
     },
     "Kana riisiga": {
-        "koostisosad": ["kana", "riis"],
+        "koostisosad": {
+            "kana": (120, "g"),
+            "riis": (75, "g")
+        },
         "aeg": 25
     },
     "Koorene hakklihapasta": {
-        "koostisosad": ["hakkliha", "makaronid", "sibul", "toidukoor"],
+        "koostisosad": {
+            "hakkliha": (100, "g"),
+            "makaronid": (100, "g"),
+            "sibul": (30, "g"),
+            "toidukoor": (50, "ml")
+        },
         "aeg": 20
     },
     "Kartulipuder": {
-        "koostisosad": ["kartul", "piim", "või"],
+        "koostisosad": {
+            "kartul": (250, "g"),
+            "piim": (50, "ml"),
+            "või": (10, "g")
+        },
         "aeg": 25
     },
     "Praemuna võileib": {
-        "koostisosad": ["muna", "leib", "või"],
+        "koostisosad": {
+            "muna": (1, "tk"),
+            "leib": (70, "g"),
+            "või": (5, "g")
+        },
         "aeg": 10
     },
     "Tomati-juustuvõileib": {
-        "koostisosad": ["leib", "tomat", "juust", "või"],
+        "koostisosad": {
+            "leib": (70, "g"),
+            "tomat": (50, "g"),
+            "juust": (30, "g"),
+            "või": (5, "g")
+        },
         "aeg": 5
     },
     "Koorene kanapasta": {
-        "koostisosad": ["kana", "makaronid", "toidukoor"],
+        "koostisosad": {
+            "kana": (120, "g"),
+            "makaronid": (100, "g"),
+            "toidukoor": (50, "ml")
+        },
         "aeg": 20
     },
     "Hakklihakaste kartuliga": {
-        "koostisosad": ["hakkliha", "kartul", "sibul", "toidukoor"],
+        "koostisosad": {
+            "hakkliha": (100, "g"),
+            "kartul": (250, "g"),
+            "sibul": (30, "g"),
+            "toidukoor": (50, "ml")
+        },
         "aeg": 30
     },
     "Riis munaga": {
-        "koostisosad": ["riis", "muna", "sibul"],
+        "koostisosad": {
+            "riis": (75, "g"),
+            "muna": (1, "tk"),
+            "sibul": (30, "g")
+        },
         "aeg": 15
     },
     "Juustuga ahjukartulid": {
-        "koostisosad": ["kartul", "juust", "või"],
+        "koostisosad": {
+            "kartul": (250, "g"),
+            "juust": (40, "g"),
+            "või": (10, "g")
+        },
         "aeg": 35
     },
     "Kodujuustusalat": {
-        "koostisosad": ["kodujuust", "kurk", "tomat"],
+        "koostisosad": {
+            "kodujuust": (100, "g"),
+            "kurk": (75, "g"),
+            "tomat": (75, "g")
+        },
         "aeg": 5
     },
     "Tatar hakklihaga": {
-        "koostisosad": ["tatar", "hakkliha", "sibul"],
+        "koostisosad": {
+            "tatar": (75, "g"),
+            "hakkliha": (100, "g"),
+            "sibul": (30, "g")
+        },
         "aeg": 25
     },
     "Kana koorekastmes": {
-        "koostisosad": ["kana", "toidukoor", "riis"],
+        "koostisosad": {
+            "kana": (120, "g"),
+            "toidukoor": (50, "ml"),
+            "riis": (75, "g")
+        },
         "aeg": 25
     },
     "Makaronid tomatikastmega": {
-        "koostisosad": ["makaronid", "tomat", "sibul"],
+        "koostisosad": {
+            "makaronid": (100, "g"),
+            "tomat": (100, "g"),
+            "sibul": (30, "g")
+        },
         "aeg": 20
     },
     "Kurgi-munavõileib": {
-        "koostisosad": ["sai", "muna", "kurk", "või"],
+        "koostisosad": {
+            "sai": (70, "g"),
+            "muna": (1, "tk"),
+            "kurk": (50, "g"),
+            "või": (5, "g")
+        },
         "aeg": 10
     },
     "Kartuli-munaroog": {
-        "koostisosad": ["kartul", "muna", "sibul"],
+        "koostisosad": {
+            "kartul": (200, "g"),
+            "muna": (1, "tk"),
+            "sibul": (30, "g")
+        },
         "aeg": 20
     },
     "Tatar võiga": {
-        "koostisosad": ["tatar", "või"],
+        "koostisosad": {
+            "tatar": (75, "g"),
+            "või": (10, "g")
+        },
         "aeg": 15
     }
 }
 
 
-def leia_retseptid():  #leiame eelarvega sobivad retseptid ning kuvame puuduvad koostisosad
+
+
+def leia_retseptid():
+    # Võtame kasutaja sisestatud eelarve.
     try:
-        eelarve = float(eelarve_sisend.get().replace(",", "."))  #kasutaja sisestab oma eelarve ja get() võtab sisestatud väärtuse
+        eelarve = float(eelarve_sisend.get().replace(",", "."))
 
         if eelarve < 0:
             messagebox.showerror("Viga", "Eelarve ei saa olla negatiivne")
             return
+
     except ValueError:
         messagebox.showerror("Viga", "Vale väärtus on sisestatud")
         return
-    
-    tulemused.delete("1.0", tk.END) #nullib kõik eelmised retseptid ära
 
-    leitud = 0 #sobivad retseptid
+    # Teisendame kogused ühikutesse, mida saame omavahel võrrelda.
+    def teisenda_kogus(kogus, uhik):
+        if uhik == "kg":
+            return kogus * 1000, "g"
+        elif uhik == "l":
+            return kogus * 1000, "ml"
+        return kogus, uhik
 
+    tulemused.delete("1.0", tk.END)
+    leitud = 0
+
+    # Kontrollime kõiki retsepte.
     for nimi in retseptid:
-        puuduvad = []  #asjad mida kasutajal kodus pole
-        maksumus = 0  
+        puuduvad = []
+        maksumus = 0
+        hinnad_saada = True
 
-        for koostisosa in retseptid[nimi]["koostisosad"]:
-            if not valikud[koostisosa].get():  #kontrollib, kas toiduaine kastike on valitud(True) või valimata(False)
-                puuduvad.append(koostisosa) #kui eelmine tuli False siis lisatakse see puuduvatesse
-                maksumus = maksumus + hinnad[koostisosa] #ning liidetakse uus hind
+        for koostisosa, vajalik in retseptid[nimi]["koostisosad"].items():
 
-        if maksumus <= eelarve: #kui on piisavalt raha retsepti jaoks k.a puuduvad koostisosad
-            leitud = leitud + 1 #suurendatakse sobivate retseptide arvu
-            
-            tulemused.insert(tk.END, f"{nimi}\n") 
+            # Kui koostisosa on kodus olemas, ei pea seda ostma.
+            if valikud[koostisosa].get():
+                continue
+
+            vajalik_kogus, vajalik_uhik = vajalik
+
+            # Kontrollime, kas selle koostisosa hind on olemas.
+            if koostisosa not in tooted:
+                hinnad_saada = False
+                break
+
+            toode = tooted[koostisosa]
+
+            pakendi_kogus = toode["kogus"]
+            pakendi_uhik = toode["uhik"]
+
+            # Kontrollime, kas pakendi kogus on teada.
+            if pakendi_kogus is None or pakendi_kogus <= 0:
+                hinnad_saada = False
+                break
+
+            # Teisendame mõlemad kogused võrreldavatesse ühikutesse.
+            vajalik_kogus, vajalik_uhik = teisenda_kogus(
+                vajalik_kogus, vajalik_uhik
+            )
+
+            pakendi_kogus, pakendi_uhik = teisenda_kogus(
+                pakendi_kogus, pakendi_uhik
+            )
+
+            # Kontrollime, kas ühikud sobivad kokku.
+            if vajalik_uhik != pakendi_uhik:
+                hinnad_saada = False
+                break
+
+            # Arvutame, mitu tervet pakendit tuleb osta.
+            pakkide_arv = math.ceil(vajalik_kogus / pakendi_kogus)
+
+            # Lisame ostetavate pakendite koguhinna.
+            ostuhind = pakkide_arv * toode["hind"]
+            maksumus += ostuhind
+
+            puuduvad.append({
+                "nimi": koostisosa,
+                "kogus": vajalik[0],
+                "uhik": vajalik[1],
+                "pakke": pakkide_arv,
+                "toode": toode["nimi"]
+            })
+
+        # Näitame retsepti ainult siis, kui kõik vajalikud hinnad on olemas
+        # ja ostmine mahub kasutaja eelarvesse.
+        if hinnad_saada and maksumus <= eelarve:
+            leitud += 1
+
+            tulemused.insert(tk.END, f"{nimi}\n")
 
             aeg = retseptid[nimi]["aeg"]
             tulemused.insert(tk.END, f"Valmistamisaeg: {aeg} min\n")
 
             if not puuduvad:
-                tulemused.insert(tk.END, f"Osta juurde: Mitte midagi\n")
+                tulemused.insert(tk.END, "Osta juurde: Mitte midagi\n")
             else:
-                tulemused.insert(tk.END, f"Osta juurde:\n")
+                tulemused.insert(tk.END, "Osta juurde:\n")
 
                 for asi in puuduvad:
-                    tulemused.insert(tk.END, f"{asi}\n")
+                    tulemused.insert(
+                        tk.END,
+                        f"- {asi['nimi'].capitalize()}: "
+                        f"{asi['kogus']:g} {asi['uhik']}, "
+                        f"{asi['pakke']} "
+                        f"{'pakk' if asi['pakke'] == 1 else 'pakki'} "
+                        f"({asi['toode']})\n"
+                    )
 
-            tulemused.insert(tk.END, f"Juurde ostmise maksumus: {maksumus:.2f} €\n\n") #\n\n jätab järgmise retsepti ette tühja rea ja .2f kuvab arvu kahe komakohaga 
-    
+            tulemused.insert(
+                tk.END,
+                f"Juurde ostmise maksumus: {maksumus:.2f} €\n\n"
+            )
+
     if leitud == 0:
-        tulemused.insert(tk.END, f"Sobivaid retsepte ei leitud.")
+        tulemused.insert(
+            tk.END,
+            "Sobivaid retsepte ei leitud."
+        )
+
+
 
 def main():
-    #Loob rakenduse graafilise kasutajaliidese ja käivitab rakenduse.
+    # Loob rakenduse graafilise kasutajaliidese ja käivitab rakenduse.
     global eelarve_sisend, valikud, tulemused
 
-    aken = tk.Tk() #programmi põhiaken
+    aken = tk.Tk()
     aken.title("Vaese tudengi retseptid")
 
     akna_laius = 550
     akna_korgus = 650
 
-    ekraani_laius = aken.winfo_screenwidth() #meetod, mis võimaldab leida vastava ekraani laiuse ja pikkuse, et aken avaneks alati keskel
+    ekraani_laius = aken.winfo_screenwidth()
     ekraani_korgus = aken.winfo_screenheight()
 
     x = int((ekraani_laius - akna_laius) / 2)
     y = int((ekraani_korgus - akna_korgus) / 2)
 
-    aken.geometry(f"{akna_laius}x{akna_korgus}+{x}+{y}") #akna suurus ja asukoht ekraanil
+    aken.geometry(f"{akna_laius}x{akna_korgus}+{x}+{y}")
     aken.configure(bg="#f5f5f5")
 
-    tk.Label( #tkinteri Label klass, et teha tekstikasti aknasse
+    # Loome keritava ala
+    canvas = tk.Canvas(
         aken,
+        bg="#f5f5f5",
+        highlightthickness=0
+    )
+
+    scrollbar = tk.Scrollbar(
+        aken,
+        orient="vertical",
+        command=canvas.yview
+    )
+
+    scrollbar.pack(side="right", fill="y")
+    canvas.pack(side="left", fill="both", expand=True)
+
+    canvas.configure(yscrollcommand=scrollbar.set)
+
+    # Raam, mille sisse paigutame kõik elemendid
+    sisu = tk.Frame(canvas, bg="#f5f5f5")
+
+    sisu_aken = canvas.create_window(
+        (0, 0),
+        window=sisu,
+        anchor="nw"
+    )
+
+    def uuenda_kerimist(event):
+        canvas.configure(scrollregion=canvas.bbox("all"))
+
+    def muuda_laiust(event):
+        canvas.itemconfig(sisu_aken, width=event.width)
+
+    sisu.bind("<Configure>", uuenda_kerimist)
+    canvas.bind("<Configure>", muuda_laiust)
+
+    # Hiirerattaga kerimine
+    def hiireratas(event):
+        canvas.yview_scroll(
+            int(-1 * (event.delta / 120)),
+            "units"
+        )
+
+    canvas.bind_all("<MouseWheel>", hiireratas)
+
+    tk.Label(
+        sisu,
         text="Vaese tudengi retseptid",
         font=("Segoe UI", 20, "bold"),
         bg="#f5f5f5"
-    ).pack(pady=15) #pady=15 jätab 15 pikslit ruumi üleval ja all
+    ).pack(pady=15)
 
     tk.Label(
-        aken,
+        sisu,
         text="Vali koostisosad, mis sul on kodus olemas:",
         font=("Segoe UI", 12),
         bg="#f5f5f5"
     ).pack(pady=5)
 
-    valikud = {}  #koostisosad, mis on valitud/valimata
+    valikud = {}
 
-    raam = tk.Frame(aken, bg="#f5f5f5")  #loome akna sisse eraldi ala, et paigutada koostisosad
+    raam = tk.Frame(sisu, bg="#f5f5f5")
     raam.pack()
 
     rida = 0
     veerg = 0
 
-    for koostisosa in hinnad:
-        muutuja = tk.BooleanVar() #jätab meelde, kas märkeruut on valitud või mitte
-        valikud[koostisosa] = muutuja #siis salvestatakse märkeruudu olek
+    for koostisosa in sorted({
+    koostisosa
+    for retsept in retseptid.values()
+    for koostisosa in retsept["koostisosad"]
+}):
+        muutuja = tk.BooleanVar()
+        valikud[koostisosa] = muutuja
 
         tk.Checkbutton(
             raam,
             text=koostisosa.capitalize(),
             variable=muutuja,
             bg="#f5f5f5"
-        ).grid(row=rida, column=veerg, sticky="w", padx=30, pady=3)  #grid paigutab märkeruudud ridadesse ja veergudesse
+        ).grid(
+            row=rida,
+            column=veerg,
+            sticky="w",
+            padx=30,
+            pady=3
+        )
 
-        rida = rida + 1
+        rida += 1
 
-        if rida == 10: #programm paneb koostisosad järgmisesse veergu, kui täis on saanud 10 koostisosa
+        if rida == 10:
             rida = 0
             veerg = 1
 
     tk.Label(
-        aken,
+        sisu,
         text="Eelarve, palju maksaksid juurde (€):",
         font=("Segoe UI", 12),
         bg="#f5f5f5"
     ).pack(pady=10)
 
-    eelarve_sisend = tk.Entry(aken, font=("Segoe UI", 12)) #eelarve sisestamine
+    eelarve_sisend = tk.Entry(
+        sisu,
+        font=("Segoe UI", 12)
+    )
     eelarve_sisend.pack()
-    
-    tk.Button( #leiab retseptid
-        aken,
+
+    tk.Button(
+        sisu,
         text="Leia retseptid",
-        command=leia_retseptid,  #nupp kasutab seda funktsiooni
-        bg="#4CAF50", #taustavärv
-        fg="white", #tekstivärv
+        command=leia_retseptid,
+        bg="#4CAF50",
+        fg="white",
         font=("Segoe UI", 12, "bold"),
-        padx=20, #ruum teksti kõrvale
-        pady=8 #ruum üles-alla
+        padx=20,
+        pady=8
     ).pack(pady=15)
 
-    tulemused = tk.Text(  #luuakse suurem kast, kuhu hakatakse kuvama retsepte
-        aken,
-        height=12,
+    
+    # Raam tulemuste ja kerimisriba jaoks
+    tulemuste_raam = tk.Frame(sisu)
+    tulemuste_raam.pack(padx=15, pady=5, fill="both", expand=True)
+
+    # Tulemuste kast
+    tulemused = tk.Text(
+        tulemuste_raam,
+        height=15,
         width=55,
         font=("Segoe UI", 10),
-        wrap="word"  #kui tekst ei mahu ühele reale, viiakse see sõna järgmisele reale
+        wrap="word"
     )
-    tulemused.pack(padx=15, pady=5)  #paigutab tulemuste kasti aknasse
+    tulemused.pack(side="left", fill="both", expand=True)
 
-    aken.mainloop() #käivitab tkinteri sündmuste tsükli
+    # Kerimisriba
+    tulemuste_kerimisriba = tk.Scrollbar(
+        tulemuste_raam,
+        orient="vertical",
+        command=tulemused.yview
+    )
+    tulemuste_kerimisriba.pack(side="right", fill="y")
+
+    tulemused.configure(
+        yscrollcommand=tulemuste_kerimisriba.set
+    )
+
+    aken.mainloop()
 
 
 if __name__ == "__main__":
     main()
+
+

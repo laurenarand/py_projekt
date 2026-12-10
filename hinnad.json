@@ -1,0 +1,133 @@
+{
+    "uuendatud": "10.12.2026 19:47",
+    "hinnad": {
+        "muna": 1.59,
+        "juust": 0.99,
+        "kurk": 0.79,
+        "tomat": 1.99,
+        "lehtsalat": 0.99,
+        "piim": 0.55,
+        "toidukoor": 1.99,
+        "makaronid": 0.45,
+        "riis": 0.79,
+        "kartul": 0.39,
+        "tatar": 1.15,
+        "hakkliha": 1.35,
+        "kodujuust": 0.69,
+        "leib": 0.79,
+        "sai": 0.55,
+        "või": 0.89,
+        "merevaik": 1.59,
+        "sibul": 0.43
+    },
+    "tooted": {
+        "muna": {
+            "nimi": "Kanamunad Rimi Smart M 10tk",
+            "hind": 1.59,
+            "kogus": 10.0,
+            "uhik": "tk"
+        },
+        "juust": {
+            "nimi": "Juust Mozzarella Rimi 45% 125g",
+            "hind": 0.99,
+            "kogus": 125.0,
+            "uhik": "g"
+        },
+        "kurk": {
+            "nimi": "Kurk RIMI 300g",
+            "hind": 0.79,
+            "kogus": 300.0,
+            "uhik": "g"
+        },
+        "tomat": {
+            "nimi": "Tomat 1kl, kg",
+            "hind": 1.99,
+            "kogus": 1,
+            "uhik": "kg"
+        },
+        "lehtsalat": {
+            "nimi": "Roheline lehtsalat potis Rimi",
+            "hind": 0.99,
+            "kogus": 1,
+            "uhik": "tk"
+        },
+        "piim": {
+            "nimi": "Piim Rimi Smart 2,5% 1l",
+            "hind": 0.55,
+            "kogus": 1.0,
+            "uhik": "l"
+        },
+        "toidukoor": {
+            "nimi": "Toidukoor Alma 20% 400ml",
+            "hind": 1.99,
+            "kogus": 400.0,
+            "uhik": "ml"
+        },
+        "makaronid": {
+            "nimi": "Makaronid nuudlid Rimi Smart 400g",
+            "hind": 0.45,
+            "kogus": 400.0,
+            "uhik": "g"
+        },
+        "riis": {
+            "nimi": "Pikateraline riis Rimi Smart 800g",
+            "hind": 0.79,
+            "kogus": 800.0,
+            "uhik": "g"
+        },
+        "kartul": {
+            "nimi": "Kartul pesemata, kg Eesti",
+            "hind": 0.39,
+            "kogus": 1,
+            "uhik": "kg"
+        },
+        "tatar": {
+            "nimi": "Tatar Rimi 4x100g",
+            "hind": 1.15,
+            "kogus": 400.0,
+            "uhik": "g"
+        },
+        "hakkliha": {
+            "nimi": "Hakklihasegu sealihast, jahut.Rimi Smart 350g",
+            "hind": 1.35,
+            "kogus": 350.0,
+            "uhik": "g"
+        },
+        "kodujuust": {
+            "nimi": "Kodujuust Rimi smart 5% 200g",
+            "hind": 0.69,
+            "kogus": 200.0,
+            "uhik": "g"
+        },
+        "leib": {
+            "nimi": "Peenleib Isa Leibur 355g",
+            "hind": 0.79,
+            "kogus": 355.0,
+            "uhik": "g"
+        },
+        "sai": {
+            "nimi": "Hea Sai Eesti Pagar 300g",
+            "hind": 0.55,
+            "kogus": 300.0,
+            "uhik": "g"
+        },
+        "või": {
+            "nimi": "Või Rimi Smart 82% 180g",
+            "hind": 0.89,
+            "kogus": 180.0,
+            "uhik": "g"
+        },
+        "merevaik": {
+            "nimi": "Juustudipp Cheddari Merevaik 200g",
+            "hind": 1.59,
+            "kogus": 200.0,
+            "uhik": "g"
+        },
+        "sibul": {
+            "nimi": "Sibul, 50/70 mm, kg",
+            "hind": 0.43,
+            "kogus": 1,
+            "uhik": "kg"
+        }
+    }
+}
