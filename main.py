@@ -484,10 +484,6 @@ def main():
 
 
 if __name__ == "__main__":
-<<<<<<< HEAD
-    main()  
-=======
     main()
 
 
->>>>>>> 1aadfcf2d009689da7e8ef9d9fb198248a23bc02
