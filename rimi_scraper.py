@@ -5,6 +5,7 @@ import json
 import re
 import time
 from datetime import datetime
+from pathlib import Path
 
 
 # Rimi e-poe toodete otsingu aadress.
@@ -60,7 +61,6 @@ otsingu_mustrid = {
     "sibul": r"sibul"
 }
 
-# Sõnad, mille esinemisel lükkame toote tagasi.
 # Sõnad, mille esinemisel lükkame toote tagasi.
 keelatud_sonad = {
     "kurk": [
@@ -321,8 +321,10 @@ def uuenda_hinnad():
         "tooted": tooted
     }
 
-    # Salvestame hinnad faili.
-    with open("hinnad.json", "w", encoding="utf-8") as fail:
+    # Salvestame hinnad main.py failiga samasse kausta.
+    json_fail = Path(__file__).with_name("hinnad.json")
+
+    with open(json_fail, "w", encoding="utf-8") as fail:
         json.dump(andmed, fail, ensure_ascii=False, indent=4)
 
     print("\nHindade uuendamine lõpetatud!")
