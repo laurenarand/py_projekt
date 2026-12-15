@@ -1,4 +1,3 @@
-
 """
 Projekt: Tudengi retseptiabi
 Autorid: Lauren Arand ja Betti Kallus
@@ -18,10 +17,21 @@ import tkinter as tk
 from tkinter import messagebox
 import json
 import math
+import runpy
+from pathlib import Path
 
+
+# Käivitame Rimi hinnakoguja iga kord, kui programm avatakse.
+scraperi_fail = Path(__file__).with_name("rimi_scraper.py")
+
+try:
+    print("Alustan Rimi hindade uuendamist...")
+    runpy.run_path(str(scraperi_fail), run_name="__main__")
+except Exception as viga:
+    print(f"Rimi hindade uuendamine ebaõnnestus: {viga}")
 
 # Loeme scraperi kogutud hinnad ja toodete andmed JSON-failist.
-with open("hinnad.json", "r", encoding="utf-8") as fail:
+with open(Path(__file__).with_name("hinnad.json"), "r", encoding="utf-8") as fail:
     andmed = json.load(fail)
 
 # Salvestame hinnad ja toodete info eraldi sõnastikesse.
@@ -485,5 +495,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
