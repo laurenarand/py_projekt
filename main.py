@@ -93,14 +93,14 @@ retseptid = {
     "Praemuna võileib": {
         "koostisosad": {
             "muna": (1, "tk"),
-            "leib": (70, "g"),
+            "leib": (1, "tk"),
             "või": (5, "g")
         },
         "aeg": 10
     },
     "Tomati-juustuvõileib": {
         "koostisosad": {
-            "leib": (70, "g"),
+            "leib": (1, "tk"),
             "tomat": (50, "g"),
             "juust": (30, "g"),
             "või": (5, "g")
@@ -174,7 +174,7 @@ retseptid = {
     },
     "Kurgi-munavõileib": {
         "koostisosad": {
-            "sai": (70, "g"),
+            "sai": (1, "tk"),
             "muna": (1, "tk"),
             "kurk": (50, "g"),
             "või": (5, "g")
@@ -193,6 +193,24 @@ retseptid = {
         "koostisosad": {
             "tatar": (75, "g"),
             "või": (10, "g")
+        },
+        "aeg": 15
+    },
+    "Kanasalat": {
+        "koostisosad": {
+            "kana": (120, "g"),
+            "lehtsalat": (50, "g"),
+            "kurk": (50, "g"),
+            "tomat": (50, "g")
+        },
+        "aeg": 10
+    },
+    "Täidetud juustusai": {
+        "koostisosad": {
+            "sai": (2, "tk"),
+            "juust": (30, "g"),
+            "merevaik": (10, "g"),
+            "kana": (50, "g")
         },
         "aeg": 15
     }
