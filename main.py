@@ -230,18 +230,17 @@ def leia_retseptid():
 
     # Loome uue akna retseptide kuvamiseks
     uus_aken = tk.Toplevel(aken)
-    uus_aken.title("Leitud retseptid")
+    uus_aken.title("Retseptid")
     uus_aken.geometry("650x550")
     uus_aken.configure(bg="#f5f5f5")
 
     tk.Label(
         uus_aken,
-        text="Sulle sobivad retseptid",
+        text="Retseptid",
         font=("Segoe UI", 17, "bold"),
         bg="#f5f5f5"
     ).pack(pady=10)
 
-    # Loome keritava ala
     raam = tk.Frame(uus_aken)
     raam.pack(fill="both", expand=True, padx=10, pady=10)
 
@@ -254,13 +253,13 @@ def leia_retseptid():
 
     sisu = tk.Frame(canvas, bg="#f5f5f5")
 
-    sisu.grid_columnconfigure(0, weight=1)
+    sisu.grid_columnconfigure(0, weight=1) #jagab retseptikastide ala kahe veeru vahel võrdselt
     sisu.grid_columnconfigure(1, weight=1)
 
-    sisu.bind(
+    sisu.bind( #bind seob sisemise frame-ga ennast kui configure muutus toimub
         "<Configure>",
         lambda e: canvas.configure(
-            scrollregion=canvas.bbox("all")
+            scrollregion=canvas.bbox("all") #bbox("all") abil arvutatakse sisu piirid uuesti
         )
     )
 
@@ -270,7 +269,7 @@ def leia_retseptid():
         anchor="nw"
     )
 
-    canvas.configure(yscrollcommand=scrollbar.set)
+    canvas.configure(yscrollcommand=scrollbar.set) #näitab kerimisnuppu liikumist
 
     canvas.pack(side="left", fill="both", expand=True)
     scrollbar.pack(side="right", fill="y")
@@ -289,13 +288,13 @@ def leia_retseptid():
             if not valikud[koostisosa].get():
                 puuduvad.append((koostisosa, kogus, uhik))
 
-                # Arvestame terve toiduaine hinna
+                #arvestame terve toiduaine hinna
                 maksumus += hinnad[koostisosa]
 
         if maksumus <= eelarve:
             leitud += 1
 
-            # Iga retsept eraldi kastis
+            #iga retsept eraldi kastis
             retsepti_raam = tk.Frame(
                 sisu,
                 bg="white",
@@ -308,10 +307,10 @@ def leia_retseptid():
                 column=(leitud - 1) % 2,
                 padx=7,
                 pady=7,
-                sticky="nsew"
+                sticky="nsew" #retseptikast venib oma lahtris võimalikult kaugele igas suunas
             )
 
-            # Retsepti nimi
+            #retsepti nimi
             tk.Label(
                 retsepti_raam,
                 text=nimi,
@@ -349,7 +348,7 @@ def leia_retseptid():
                     bg="white"
                 ).pack(anchor="w", padx=15)
 
-            # Puuduvad koostisosad
+            #puuduvad koostisosad
             tk.Label(
                 retsepti_raam,
                 text="Osta juurde:",
@@ -374,7 +373,7 @@ def leia_retseptid():
                         bg="white"
                     ).pack(anchor="w", padx=15)
 
-            # Juurde ostmise maksumus
+            #juurde ostmise maksumus
             tk.Label(
                 retsepti_raam,
                 text=f"Juurde ostmise maksumus: {maksumus:.2f} €",
@@ -382,7 +381,7 @@ def leia_retseptid():
                 bg="white"
             ).pack(anchor="w", padx=10, pady=8)
 
-    # Kui ühtegi sobivat retsepti ei leitud
+    #kui ühtegi sobivat retsepti ei leitud
     if leitud == 0:
         tk.Label(
             sisu,
